@@ -1,0 +1,50 @@
+/* ============================================================================
+ * Dublin Expense Splitter — Custom Stylesheet ("Dublin Editorial Fintech")
+ * Complementary custom CSS alongside Tailwind CSS CDN.
+ * ============================================================================ */
+
+:root {
+    --color-surface: #F9F8F6;
+    --color-surface-card: #FFFFFF;
+    --color-surface-hover: #F2F0EC;
+    --color-border-subtle: #E6E4DF;
+    --color-on-surface: #161817;
+    --color-on-surface-muted: #5C615E;
+
+    --color-primary: #14533C;
+    --color-on-primary: #FFFFFF;
+    --color-primary-hover: #0F4C3A;
+    --color-primary-tint: #EBF3EF;
+    --color-on-primary-tint: #14533C;
+
+    --color-terracotta: #C84B31;
+    --color-on-terracotta: #FFFFFF;
+    --color-terracotta-tint: #FFEDE9;
+    --color-on-terracotta-tint: #891E07;
+
+    --shadow-card: 0 2px 12px rgba(22, 24, 23, 0.04);
+    --shadow-modal: 0 12px 36px rgba(22, 24, 23, 0.16);
+}
+
+/* Material Symbols Outlined alignment & sizing */
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+/* Ensure [hidden] overrides display utility classes cleanly */
+[hidden] {
+    display: none !important;
+}
+
+/* Ambient card elevation shadow */
+.card-shadow {
+    box-shadow: var(--shadow-card);
+}

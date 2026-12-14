@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apartment 4B - Dublin — Dublin Expense Splitter</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'surface': '#F9F8F6',
+                        'surface-card': '#FFFFFF',
+                        'surface-hover': '#F2F0EC',
+                        'border-subtle': '#E6E4DF',
+                        'on-surface': '#161817',
+                        'on-surface-muted': '#5C615E',
+                        'primary': '#14533C',
+                        'on-primary': '#FFFFFF',
+                        'primary-hover': '#0F4C3A',
+                        'primary-tint': '#EBF3EF',
+                        'on-primary-tint': '#14533C',
+                        'terracotta': '#C84B31',
+                        'on-terracotta': '#FFFFFF',
+                        'terracotta-tint': '#FFEDE9',
+                        'on-terracotta-tint': '#891E07',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'xs': '4px',
+                        'sm': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        '2xl': '32px',
+                        '3xl': '48px',
+                    },
+                    fontFamily: {
+                        'display': ['"Work Sans"', 'sans-serif'],
+                        'headline': ['"Work Sans"', 'sans-serif'],
+                        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'mono': ['"Fira Code"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+                        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Work+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- Mobile Top Bar -->
+        <header class="lg:hidden bg-surface-card border-b border-border-subtle px-md py-md flex items-center justify-between gap-sm sticky top-0 z-20">
+            <div class="flex items-center gap-sm min-w-0">
+                <button
+                    id="mobile-menu-open"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface border border-border-subtle hover:bg-surface-hover shrink-0"
+                >
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+                </button>
+                <div class="flex items-center gap-xs min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+                    </div>
+                    <span class="font-headline text-title-md text-on-surface truncate">Dublin Splitter</span>
+                </div>
+            </div>
+
+            <button
+                id="mobile-logout-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-xs rounded-full bg-surface-card text-on-surface border border-border-subtle px-md py-xs font-label text-label-md hover:bg-surface-hover shrink-0"
+            >
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                <span>Logout</span>
+            </button>
+        </header>
+
+        <!-- Desktop Left Sidebar & Mobile Drawer -->
+        <aside
+            id="sidebar-nav"
+            aria-label="Primary navigation"
+            class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-card border-r border-border-subtle p-xl justify-between min-h-screen"
+        >
+            <div class="flex flex-col gap-2xl">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="flex items-center gap-md">
+                        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-headline text-title-md text-on-surface">Dublin Splitter</span>
+                            <span class="font-body text-body-sm text-on-surface-muted">EUR (&euro;) Ledger</span>
+                        </div>
+                    </div>
+
+                    <button
+                        id="mobile-menu-close"
+                        type="button"
+                        aria-label="Close navigation menu"
+                        class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface-muted border border-border-subtle"
+                    >
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                    </button>
+                </div>
+
+                <!-- Group Navigation Links -->
+                <nav class="flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-on-surface-muted px-md mb-xs uppercase tracking-wider">
+                        Groups
+                    </span>
+                    <a
+                        href="#expenses-section"
+                        aria-current="page"
+                        class="flex items-center justify-between gap-sm rounded-full bg-primary-tint text-on-primary-tint px-lg py-sm font-label text-label-lg"
+                    >
+                        <span class="flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+                            <span>Apartment 4B</span>
+                        </span>
+                    </a>
+                    <a
+                        href="#expenses-section"
+                        class="flex items-center gap-sm rounded-full text-on-surface-muted hover:bg-surface-hover hover:text-on-surface px-lg py-sm font-label text-label-lg transition-colors duration-state-change"
+                    >
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+                        <span>All Expenses</span>
+                    </a>
+                    <a
+                        href="#balances-section"
+                        class="flex items-center gap-sm rounded-full text-on-surface-muted hover:bg-surface-hover hover:text-on-surface px-lg py-sm font-label text-label-lg transition-colors duration-state-change"
+                    >
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+                        <span>Flatmates</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Logged-in User Footer & Logout -->
+            <div class="pt-lg border-t border-border-subtle flex flex-col gap-md">
+                <div class="flex items-center gap-md min-w-0">
+                    <div
+                        id="current-user-avatar"
+                        class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0"
+                    >
+                        --
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                        <span id="current-user-name" class="font-title text-label-lg text-on-surface truncate">
+                            Loading user...
+                        </span>
+                        <span id="current-user-email" class="font-body text-body-sm text-on-surface-muted truncate">
+                            Signed in
+                        </span>
+                    </div>
+                </div>
+
+                <button
+                    id="logout-btn"
+                    type="button"
+                    class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-surface-card text-on-surface border border-border-subtle px-lg py-sm font-label text-label-md transition-colors duration-state-change hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 px-lg py-xl sm:px-2xl sm:py-2xl">
+            <div class="max-w-6xl mx-auto flex flex-col gap-2xl">
+
+                <!-- Active Group Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-lg">
+                    <div class="flex flex-col gap-xs">
+                        <div class="flex items-center gap-sm">
+                            <span class="inline-flex items-center rounded-full bg-primary-tint text-on-primary-tint px-md py-xs font-label text-label-md">
+                                Dublin 6 &middot; Shared Flat
+                            </span>
+                        </div>
+                        <h1 id="active-group-title" class="font-headline text-headline-lg text-on-surface tracking-tight">
+                            Apartment 4B - Dublin
+                        </h1>
+                        <p class="font-body text-body-md text-on-surface-muted">
+                            Shared flat bills and groceries in Dublin &middot; All amounts in Euro (&euro;)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KPI Summary Section -->
+                <section aria-label="Group financial summary" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+                    <!-- TODO (Silas & Rachel): Implement KPI Summary Cards (Total Group Spend, You Are Owed, You Owe) -->
+                    <article class="h-full bg-surface-card border border-border-subtle rounded-lg p-xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col justify-between gap-sm">
+                        <header class="flex items-center justify-between gap-sm">
+                            <h2 class="font-label text-label-md text-on-surface-muted">Total Group Spend</h2>
+                            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">receipt</span>
+                        </header>
+                        <div>
+                            <p id="kpi-total-spend" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
+                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                        </div>
+                    </article>
+
+                    <article class="h-full bg-surface-card border border-border-subtle rounded-lg p-xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col justify-between gap-sm">
+                        <header class="flex items-center justify-between gap-sm">
+                            <h2 class="font-label text-label-md text-on-surface-muted">You Are Owed</h2>
+                            <span class="inline-flex items-center rounded-full bg-primary-tint text-on-primary-tint px-sm py-xs font-label text-label-sm">Incoming</span>
+                        </header>
+                        <div>
+                            <p id="kpi-you-are-owed" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
+                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                        </div>
+                    </article>
+
+                    <article class="h-full bg-surface-card border border-border-subtle rounded-lg p-xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col justify-between gap-sm">
+                        <header class="flex items-center justify-between gap-sm">
+                            <h2 class="font-label text-label-md text-on-surface-muted">You Owe</h2>
+                            <span class="inline-flex items-center rounded-full bg-terracotta-tint text-on-terracotta-tint px-sm py-xs font-label text-label-sm">Outgoing</span>
+                        </header>
+                        <div>
+                            <p id="kpi-you-owe" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
+                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Middle Two-Column Grid: Recent Expenses & Member Balances -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+                    <!-- Recent Expenses Section (8 of 12 cols) -->
+                    <article
+                        id="expenses-section"
+                        class="lg:col-span-8 bg-surface-card border border-border-subtle rounded-lg shadow-[0_2px_12px_rgba(22,24,23,0.04)] overflow-hidden"
+                    >
+                        <header class="p-xl border-b border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-on-surface">Recent Expenses</h2>
+                                <p class="font-body text-body-sm text-on-surface-muted mt-xs">
+                                    Shared household bills &amp; groceries
+                                </p>
+                            </div>
+                            <button
+                                id="open-add-expense-btn"
+                                type="button"
+                                class="inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-xl py-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 shrink-0"
+                            >
+                                <span>+ Add Expense</span>
+                            </button>
+                        </header>
+
+                        <div id="expenses-container" class="p-xl min-h-[240px]">
+                            <!-- TODO (Silas & Rachel): Build Recent Expenses List & Connect to GET /api/expenses/group/{groupId} -->
+                        </div>
+                    </article>
+
+                    <!-- Member Balances Section (4 of 12 cols) -->
+                    <article
+                        id="balances-section"
+                        class="lg:col-span-4 bg-surface-card border border-border-subtle rounded-lg p-xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col gap-lg"
+                    >
+                        <header class="flex items-center justify-between gap-sm pb-md border-b border-border-subtle">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-on-surface">Member Balances</h2>
+                                <p class="font-body text-body-sm text-on-surface-muted mt-xs">Net position with you</p>
+                            </div>
+                            <span class="inline-flex items-center rounded-full bg-surface text-on-surface-muted border border-border-subtle px-md py-xs font-label text-label-md">
+                                Flatmates
+                            </span>
+                        </header>
+
+                        <div id="balances-container" class="min-h-[200px]">
+                            <!-- TODO (Silas & Rachel): Build Flatmate Balances & Settle Up Widget -->
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- TODO (Silas & Rachel): Implement Add Expense Modal Overlay -->
+
+    <script src="./js/api.js"></script>
+    <script src="./js/expenses.js"></script>
+    <script src="./js/balances.js"></script>
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>
