@@ -78,6 +78,40 @@ function handleLogout() {
 }
 
 /**
+ * Loads the active group details and binds them to the page header and sidebar.
+ * The static HTML copy stays in place if the group endpoint is unavailable.
+ */
+async function initGroupHeader() {
+    try {
+        const group = await fetchGroupById(ACTIVE_GROUP_ID);
+        if (!group) {
+            return;
+        }
+
+        const titleEl = document.getElementById("active-group-title");
+        const descriptionEl = document.getElementById("active-group-description");
+        const sidebarNameEl = document.getElementById("sidebar-active-group-name");
+
+        if (titleEl && group.name) {
+            titleEl.textContent = group.name;
+            document.title = `${group.name} - Dublin Expense Splitter`;
+        }
+
+        if (descriptionEl) {
+            const description = group.description || "Shared flat bills and groceries in Dublin";
+            descriptionEl.textContent = `${description} \u00B7 All amounts in Euro (\u20AC)`;
+        }
+
+        if (sidebarNameEl && group.name) {
+            // Group names follow the "Short Name - City" pattern; the sidebar only shows the short part.
+            sidebarNameEl.textContent = group.name.split(" - ")[0].trim() || group.name;
+        }
+    } catch (error) {
+        console.error("Failed to load active group header:", error);
+    }
+}
+
+/**
  * Wires mobile sidebar drawer open/close buttons.
  */
 function setupMobileDrawer() {
@@ -108,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderLoggedInUser(currentUser);
     setupMobileDrawer();
+    initGroupHeader();
 
     const logoutBtn = document.getElementById("logout-btn");
     const mobileLogoutBtn = document.getElementById("mobile-logout-btn");

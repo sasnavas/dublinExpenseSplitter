@@ -159,7 +159,7 @@
                     >
                         <span class="flex items-center gap-sm">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
-                            <span>Apartment 4B</span>
+                            <span id="sidebar-active-group-name">Apartment 4B</span>
                         </span>
                     </a>
                     <a
@@ -224,7 +224,7 @@
                         <h1 id="active-group-title" class="font-headline text-headline-lg text-on-surface tracking-tight">
                             Apartment 4B - Dublin
                         </h1>
-                        <p class="font-body text-body-md text-on-surface-muted">
+                        <p id="active-group-description" class="font-body text-body-md text-on-surface-muted">
                             Shared flat bills and groceries in Dublin &middot; All amounts in Euro (&euro;)
                         </p>
                     </div>
@@ -232,15 +232,14 @@
 
                 <!-- KPI Summary Section -->
                 <section aria-label="Group financial summary" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
-                    <!-- TODO (Silas & Rachel): Implement KPI Summary Cards (Total Group Spend, You Are Owed, You Owe) -->
                     <article class="h-full bg-surface-card border border-border-subtle rounded-lg p-xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col justify-between gap-sm">
                         <header class="flex items-center justify-between gap-sm">
                             <h2 class="font-label text-label-md text-on-surface-muted">Total Group Spend</h2>
                             <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">receipt</span>
                         </header>
                         <div>
-                            <p id="kpi-total-spend" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
-                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                            <p id="kpi-total-spend" class="font-headline text-headline-lg text-on-surface tabular-nums">&mdash;</p>
+                            <p id="kpi-total-spend-hint" class="font-body text-body-sm text-on-surface-muted mt-xs">Loading group data&hellip;</p>
                         </div>
                     </article>
 
@@ -250,8 +249,8 @@
                             <span class="inline-flex items-center rounded-full bg-primary-tint text-on-primary-tint px-sm py-xs font-label text-label-sm">Incoming</span>
                         </header>
                         <div>
-                            <p id="kpi-you-are-owed" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
-                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                            <p id="kpi-you-are-owed" class="font-headline text-headline-lg text-primary tabular-nums">&mdash;</p>
+                            <p id="kpi-you-are-owed-hint" class="font-body text-body-sm text-on-surface-muted mt-xs">Loading group data&hellip;</p>
                         </div>
                     </article>
 
@@ -261,8 +260,8 @@
                             <span class="inline-flex items-center rounded-full bg-terracotta-tint text-on-terracotta-tint px-sm py-xs font-label text-label-sm">Outgoing</span>
                         </header>
                         <div>
-                            <p id="kpi-you-owe" class="font-headline text-headline-lg text-on-surface-muted tabular-nums">--</p>
-                            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Awaiting dynamic data</p>
+                            <p id="kpi-you-owe" class="font-headline text-headline-lg text-terracotta tabular-nums">&mdash;</p>
+                            <p id="kpi-you-owe-hint" class="font-body text-body-sm text-on-surface-muted mt-xs">Loading group data&hellip;</p>
                         </div>
                     </article>
                 </section>
@@ -292,7 +291,9 @@
                         </header>
 
                         <div id="expenses-container" class="p-xl min-h-[240px]">
-                            <!-- TODO (Silas & Rachel): Build Recent Expenses List & Connect to GET /api/expenses/group/{groupId} -->
+                            <p class="text-center font-body text-body-sm text-on-surface-muted py-xl">
+                                Loading expenses&hellip;
+                            </p>
                         </div>
                     </article>
 
@@ -320,8 +321,130 @@
         </main>
     </div>
 
-    <!-- TODO (Silas & Rachel): Implement Add Expense Modal Overlay -->
+    <!-- Add Expense Modal (Card 7 / FE-02) -->
+    <div
+        id="add-expense-modal"
+        class="hidden fixed inset-0 z-40"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-expense-title"
+    >
+        <div id="add-expense-backdrop" class="absolute inset-0 bg-on-surface/40"></div>
 
+        <div class="relative min-h-full flex items-end sm:items-center justify-center sm:p-xl">
+            <div class="w-full sm:max-w-lg bg-surface-card rounded-t-lg sm:rounded-lg shadow-[0_12px_36px_rgba(22,24,23,0.16)] max-h-[92vh] overflow-y-auto">
+                <header class="flex items-start justify-between gap-md p-xl border-b border-border-subtle">
+                    <div class="flex flex-col gap-xs">
+                        <h2 id="add-expense-title" class="font-headline text-headline-sm text-on-surface">Add Expense</h2>
+                        <p class="font-body text-body-sm text-on-surface-muted">
+                            Record a shared bill and split it equally between flatmates.
+                        </p>
+                    </div>
+                    <button
+                        id="close-add-expense-btn"
+                        type="button"
+                        aria-label="Close add expense dialog"
+                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-on-surface-muted border border-border-subtle hover:bg-surface-hover shrink-0"
+                    >
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                    </button>
+                </header>
+
+                <form id="add-expense-form" class="flex flex-col gap-lg p-xl" novalidate>
+                    <label class="flex flex-col gap-xs">
+                        <span for="expense-description" class="font-label text-label-md text-on-surface">Description</span>
+                        <input
+                            id="expense-description"
+                            name="description"
+                            type="text"
+                            maxlength="200"
+                            required
+                            placeholder="e.g. Tesco Weekly Groceries"
+                            class="w-full rounded-md border border-border-subtle bg-surface-card px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                        />
+                    </label>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                        <label class="flex flex-col gap-xs">
+                            <span for="expense-amount" class="font-label text-label-md text-on-surface">Amount (&euro;)</span>
+                            <div class="relative flex items-center">
+                                <span class="absolute left-md font-body text-body-md text-on-surface-muted pointer-events-none" aria-hidden="true">&euro;</span>
+                                <input
+                                    id="expense-amount"
+                                    name="amount"
+                                    type="number"
+                                    inputmode="decimal"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                    placeholder="0.00"
+                                    class="w-full rounded-md border border-border-subtle bg-surface-card pl-2xl pr-md py-sm font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                                />
+                            </div>
+                        </label>
+
+                        <label class="flex flex-col gap-xs">
+                            <span for="expense-date" class="font-label text-label-md text-on-surface">Date</span>
+                            <input
+                                id="expense-date"
+                                name="expenseDate"
+                                type="date"
+                                required
+                                class="w-full rounded-md border border-border-subtle bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                            />
+                        </label>
+                    </div>
+
+                    <label class="flex flex-col gap-xs">
+                        <span for="expense-paid-by" class="font-label text-label-md text-on-surface">Paid by</span>
+                        <select
+                            id="expense-paid-by"
+                            name="paidByUserId"
+                            required
+                            class="w-full rounded-md border border-border-subtle bg-surface-card px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                        >
+                            <option value="">Loading flatmates&hellip;</option>
+                        </select>
+                    </label>
+
+                    <fieldset class="flex flex-col gap-sm">
+                        <legend class="font-label text-label-md text-on-surface">Split equally between</legend>
+                        <div id="expense-members" class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                            <p class="font-body text-body-sm text-on-surface-muted py-xs">Loading flatmates&hellip;</p>
+                        </div>
+                        <p id="expense-split-preview" class="font-body text-body-sm text-on-surface-muted">
+                            Select at least one person to see the per-person share.
+                        </p>
+                    </fieldset>
+
+                    <p
+                        id="expense-form-error"
+                        role="alert"
+                        class="hidden rounded-md bg-terracotta-tint text-on-terracotta-tint px-md py-sm font-body text-body-sm"
+                    ></p>
+
+                    <footer class="flex flex-col-reverse sm:flex-row sm:justify-end gap-sm pt-md border-t border-border-subtle">
+                        <button
+                            id="cancel-add-expense-btn"
+                            type="button"
+                            class="inline-flex items-center justify-center rounded-full bg-surface-card text-on-surface border border-border-subtle px-xl py-sm font-label text-label-lg transition-colors duration-state-change hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            id="submit-expense-btn"
+                            type="submit"
+                            class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-xl py-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            <span id="submit-expense-label">Save Expense</span>
+                        </button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/utils.js"></script>
     <script src="./js/api.js"></script>
     <script src="./js/expenses.js"></script>
     <script src="./js/balances.js"></script>
