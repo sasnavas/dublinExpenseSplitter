@@ -1,5 +1,7 @@
 package com.dublin.splitter.dto;
 
+import jakarta.validation.constraints.NotNull;
+
 /*
  * TASK: Build the request DTO for adding a member to an existing group.
  * REFERENCE FILE: Look at dto/CreateUserRequestDTO.java for how we write request records.
@@ -16,6 +18,7 @@ package com.dublin.splitter.dto;
  * Use this DTO in controller/GroupController.java and service/GroupService.java
  * to add users to the `group_members` table.
  */
-public class AddGroupMemberRequestDTO {
-    // TODO: Replace this class with a Java record containing @NotNull Long userId.
+public record AddGroupMemberRequestDTO(
+        @NotNull(message = "User ID is required") Long userId) {
+
 }
