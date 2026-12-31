@@ -1,5 +1,10 @@
 package com.dublin.splitter.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+
 /*
  * TASK: Build the request DTO for creating a new group.
  * REFERENCE FILE: Look at dto/CreateUserRequestDTO.java and follow the exact same pattern.
@@ -18,6 +23,17 @@ package com.dublin.splitter.dto;
  * Continue with dto/GroupResponseDTO.java, then use both DTOs in service/GroupService.java
  * and controller/GroupController.java.
  */
-public class CreateGroupRequestDTO {
-    // TODO: Replace this class with a Java record matching dto/CreateUserRequestDTO.java.
+public record CreateGroupRequestDTO(
+    @NotBlank(message = "Group name is required")
+    String name,
+
+    @Size(max = 255, message = "Description must be at most 255 characters")
+    String description,
+
+    @NotNull(message = "Creator user ID is required")
+    Long createdByUserId
+
+)
+ {
+
 }

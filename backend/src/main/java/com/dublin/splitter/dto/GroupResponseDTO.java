@@ -1,5 +1,7 @@
 package com.dublin.splitter.dto;
 
+import java.time.LocalDateTime;
+
 /*
  * TASK: Build the response DTO for returning group data to the frontend.
  * REFERENCE FILE: Look at dto/UserResponseDTO.java and follow the exact same pattern.
@@ -22,6 +24,19 @@ package com.dublin.splitter.dto;
  * Map your `Group` entity to this `GroupResponseDTO` inside service/GroupService.java
  * (just like `toResponseDTO(User user)` in service/UserService.java).
  */
-public class GroupResponseDTO {
-    // TODO: Replace this class with a Java record matching dto/UserResponseDTO.java.
+public record GroupResponseDTO(
+
+    Long id,
+    String name,
+    String description,
+    Long createdByUserId,
+    String createdByName,
+    LocalDateTime createdAt
+
+) {
+
 }
+
+   
+
+
