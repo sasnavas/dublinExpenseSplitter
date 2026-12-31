@@ -1,0 +1,32 @@
+services:
+  mysql:
+    # Container identity
+    image: mysql:8.0
+    container_name: dublin-splitter-mysql
+    restart: unless-stopped
+
+    # Environment variables for automatic DB Setup
+    environment:
+      MYSQL_DATABASE: expense_splitter_db
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: dev_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+
+    # Port mapping: Host 3306 -> Container 3306
+    ports:
+      - "3307:3306"
+    # Volume for persisting data even after container removal
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+
+    # Container health check
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_pass" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:
+

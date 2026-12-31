@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Dublin Expense Splitter</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'surface': '#F9F8F6',
+                        'surface-card': '#FFFFFF',
+                        'surface-hover': '#F2F0EC',
+                        'border-subtle': '#E6E4DF',
+                        'on-surface': '#161817',
+                        'on-surface-muted': '#5C615E',
+                        'primary': '#14533C',
+                        'on-primary': '#FFFFFF',
+                        'primary-hover': '#0F4C3A',
+                        'primary-tint': '#EBF3EF',
+                        'on-primary-tint': '#14533C',
+                        'terracotta': '#C84B31',
+                        'on-terracotta': '#FFFFFF',
+                        'terracotta-tint': '#FFEDE9',
+                        'on-terracotta-tint': '#891E07',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'xs': '4px',
+                        'sm': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        '2xl': '32px',
+                        '3xl': '48px',
+                    },
+                    fontFamily: {
+                        'display': ['"Work Sans"', 'sans-serif'],
+                        'headline': ['"Work Sans"', 'sans-serif'],
+                        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'mono': ['"Fira Code"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+                        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '220ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Work+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col justify-between px-lg py-2xl sm:px-xl">
+
+        <!-- Brand Header & Live API Status -->
+        <header class="w-full max-w-md mx-auto flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+                <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-headline-sm text-on-surface tracking-tight truncate">
+                        Dublin Expense Splitter
+                    </span>
+                    <span class="font-body text-body-sm text-on-surface-muted truncate">
+                        Shared flatmate ledger &middot; EUR (&euro;)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Live Backend Health Badge -->
+            <div
+                id="api-status-badge"
+                role="status"
+                class="inline-flex items-center gap-xs rounded-full bg-surface-card border border-border-subtle px-md py-xs font-label text-label-md text-on-surface-muted shrink-0"
+            >
+                <span id="api-status-dot" class="w-2 h-2 rounded-full bg-on-surface-muted animate-pulse" aria-hidden="true"></span>
+                <span id="api-status-text">Checking API...</span>
+            </div>
+        </header>
+
+        <!-- Main Sign-In & Quick User Switcher Card -->
+        <main class="w-full max-w-md mx-auto my-xl">
+            <article class="bg-surface-card border border-border-subtle rounded-lg p-xl sm:p-2xl shadow-[0_2px_12px_rgba(22,24,23,0.04)] flex flex-col gap-xl">
+                <header class="flex flex-col gap-xs">
+                    <h1 class="font-headline text-headline-lg text-on-surface">Welcome back</h1>
+                    <p class="font-body text-body-md text-on-surface-muted">
+                        Sign in to view Apartment 4B balances, split bills, and settle up with your flatmates.
+                    </p>
+                </header>
+
+                <!-- Email / Password Form -->
+                <form id="login-form" class="flex flex-col gap-lg">
+                    <label class="flex flex-col gap-xs">
+                        <span class="font-label text-label-md text-on-surface">Email address</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">mail</span>
+                            <input
+                                id="login-email"
+                                type="email"
+                                placeholder="name@example.com"
+                                inputmode="email"
+                                required
+                                class="w-full rounded-md border border-border-subtle bg-surface-card pl-2xl pr-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                            />
+                        </div>
+                    </label>
+
+                    <label class="flex flex-col gap-xs">
+                        <div class="flex items-center justify-between gap-sm">
+                            <span class="font-label text-label-md text-on-surface">Password</span>
+                            <span class="font-label text-label-md text-on-surface-muted">Demo mode</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">lock</span>
+                            <input
+                                id="login-password"
+                                type="password"
+                                value="hashed_password_123"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                                class="w-full rounded-md border border-border-subtle bg-surface-card pl-2xl pr-2xl py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+                            />
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                aria-label="Show password"
+                                class="absolute right-md text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                            >
+                                <span id="password-eye-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                            </button>
+                        </div>
+                    </label>
+
+                    <p id="login-error" class="hidden rounded-md bg-terracotta-tint text-on-terracotta-tint px-md py-sm font-body text-body-sm"></p>
+
+                    <button
+                        type="submit"
+                        class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-xl py-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    >
+                        <span>Sign In to Apartment 4B</span>
+                    </button>
+                </form>
+
+                <!-- Quick Demo Access (Dynamically Rendered from GET /api/users) -->
+                <section aria-label="Quick Demo Access" class="pt-lg border-t border-border-subtle flex flex-col gap-md">
+                    <div class="flex items-center justify-between gap-sm">
+                        <span class="font-label text-label-md text-on-surface-muted">Quick Demo Access</span>
+                        <span class="font-body text-body-sm text-on-surface-muted">Tap a flatmate</span>
+                    </div>
+
+                    <div
+                        id="flatmate-buttons"
+                        role="list"
+                        aria-label="Apartment 4B flatmates"
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-sm"
+                    >
+                        <p class="sm:col-span-2 text-center font-body text-body-sm text-on-surface-muted py-md">
+                            Loading flatmates from backend...
+                        </p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full max-w-md mx-auto text-center">
+            <p class="font-body text-body-sm text-on-surface-muted">
+                Apartment 4B &middot; Rathmines, Dublin 6 &middot; All amounts in Euro (&euro;)
+            </p>
+        </footer>
+    </div>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/login.js"></script>
+</body>
+</html>
