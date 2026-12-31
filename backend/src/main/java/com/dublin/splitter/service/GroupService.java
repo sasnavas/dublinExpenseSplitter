@@ -15,6 +15,8 @@ import com.dublin.splitter.model.GroupMember;
 import com.dublin.splitter.model.GroupMemberId;
 import com.dublin.splitter.model.User;
 import com.dublin.splitter.dto.UserResponseDTO;
+import com.dublin.splitter.dto.AddGroupMemberRequestDTO;
+
 
 import java.util.List;
 
@@ -113,6 +115,33 @@ public class GroupService {
                 .map(GroupMember::getUser)
                 .map(this::toUserResponseDTO)
                 .toList();
+    }
+
+    @Transactional
+    public UserResponseDTO addMember(Long groupId, AddGroupMemberRequestDTO request) {
+        Group group = groupRepository.findById(groupId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Group not found"));
+
+        User user = userRepository.findById(request.userId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
+
+        if (groupMemberRepository.existsByGroupIdAndUserId(groupId, request.userId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "User is already in this group");
+        }
+
+        GroupMember member = new GroupMember();
+        member.setId(new GroupMemberId(group.getId(), user.getId()));
+        member.setGroup(group);
+        member.setUser(user);
+        groupMemberRepository.save(member);
+
+        return toUserResponseDTO(user);
     }
 
     private GroupResponseDTO toResponseDTO(Group group) {
