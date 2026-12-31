@@ -1,5 +1,17 @@
 package com.dublin.splitter.service;
 
+import com.dublin.splitter.dto.GroupResponseDTO;
+import com.dublin.splitter.model.Group;
+import com.dublin.splitter.repository.GroupMemberRepository;
+import com.dublin.splitter.repository.GroupRepository;
+import com.dublin.splitter.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 /*
  * TASK: Build the GroupService containing all business logic for groups and members.
  * REFERENCE FILE: Look at service/UserService.java and follow the exact same pattern.
@@ -32,6 +44,43 @@ package com.dublin.splitter.service;
  * HOW TO CONTINUE:
  * Once GroupService.java is ready, expose these methods in controller/GroupController.java.
  */
+@Service
+@RequiredArgsConstructor
 public class GroupService {
-    // TODO: Annotate with @Service + @RequiredArgsConstructor and implement the methods above.
+
+    private final GroupRepository groupRepository;
+    private final GroupMemberRepository groupMemberRepository;
+    private final UserRepository userRepository;
+
+    @Transactional(readOnly = true)
+    public List<GroupResponseDTO> getAllGroups(){
+        return groupRepository.findAll()
+        .stream()
+        .map(this::toResponseDTO)
+        .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public GroupResponseDTO getGroupById(Long groupId){
+        Group group = groupRepository.findById(groupId)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Group not found"
+    )) ;
+    return toResponseDTO(group);
+    }
+
+private GroupResponseDTO toResponseDTO(Group group) {
+    return new GroupResponseDTO(
+    group.getId(),
+    group.getName(),
+    group.getDescription(),
+    group.getCreatedBy().getId(),
+    group.getCreatedBy().getFullName(),
+    group.getCreatedAt()
+
+    );
+
+} 
+
 }
