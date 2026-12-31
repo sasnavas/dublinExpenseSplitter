@@ -14,6 +14,7 @@ import com.dublin.splitter.dto.CreateGroupRequestDTO;
 import com.dublin.splitter.model.GroupMember;
 import com.dublin.splitter.model.GroupMemberId;
 import com.dublin.splitter.model.User;
+import com.dublin.splitter.dto.UserResponseDTO;
 
 import java.util.List;
 
@@ -96,6 +97,24 @@ public class GroupService {
         return toResponseDTO(savedGroup);
     }
 
+    @Transactional(readOnly = true)
+    public List<UserResponseDTO> getGroupMembers(Long groupId) {
+        if (!groupRepository.existsById(groupId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Group not found"
+
+            );
+
+        }
+
+        return groupMemberRepository.findByGroupId(groupId)
+                .stream()
+                .map(GroupMember::getUser)
+                .map(this::toUserResponseDTO)
+                .toList();
+    }
+
     private GroupResponseDTO toResponseDTO(Group group) {
         return new GroupResponseDTO(
                 group.getId(),
@@ -109,4 +128,14 @@ public class GroupService {
 
     }
 
+    private UserResponseDTO toUserResponseDTO(User user) {
+        return new UserResponseDTO(
+                user.getId(),
+                user.getFullName(),
+                user.getEmail(),
+                user.getCreatedAt()
+
+        );
+
+    }
 }
