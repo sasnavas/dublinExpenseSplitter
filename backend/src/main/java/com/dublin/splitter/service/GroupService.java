@@ -10,8 +10,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import com.dublin.splitter.dto.CreateGroupRequestDTO;
+import com.dublin.splitter.model.GroupMember;
+import com.dublin.splitter.model.GroupMemberId;
+import com.dublin.splitter.model.User;
 
 import java.util.List;
+
 /*
  * TASK: Build the GroupService containing all business logic for groups and members.
  * REFERENCE FILE: Look at service/UserService.java and follow the exact same pattern.
@@ -53,34 +58,55 @@ public class GroupService {
     private final UserRepository userRepository;
 
     @Transactional(readOnly = true)
-    public List<GroupResponseDTO> getAllGroups(){
+    public List<GroupResponseDTO> getAllGroups() {
         return groupRepository.findAll()
-        .stream()
-        .map(this::toResponseDTO)
-        .toList();
+                .stream()
+                .map(this::toResponseDTO)
+                .toList();
     }
 
     @Transactional(readOnly = true)
-    public GroupResponseDTO getGroupById(Long groupId){
+    public GroupResponseDTO getGroupById(Long groupId) {
         Group group = groupRepository.findById(groupId)
-        .orElseThrow(() -> new ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "Group not found"
-    )) ;
-    return toResponseDTO(group);
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Group not found"));
+        return toResponseDTO(group);
     }
 
-private GroupResponseDTO toResponseDTO(Group group) {
-    return new GroupResponseDTO(
-    group.getId(),
-    group.getName(),
-    group.getDescription(),
-    group.getCreatedBy().getId(),
-    group.getCreatedBy().getFullName(),
-    group.getCreatedAt()
+    @Transactional
+    public GroupResponseDTO createGroup(CreateGroupRequestDTO request) {
+        User creator = userRepository.findById(request.createdByUserId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"));
 
-    );
+        Group group = new Group();
+        group.setName(request.name());
+        group.setDescription(request.description());
+        group.setCreatedBy(creator);
+        Group savedGroup = groupRepository.save(group);
 
-} 
+        GroupMember member = new GroupMember();
+        member.setId(new GroupMemberId(savedGroup.getId(), creator.getId()));
+        member.setGroup(savedGroup);
+        member.setUser(creator);
+        groupMemberRepository.save(member);
+
+        return toResponseDTO(savedGroup);
+    }
+
+    private GroupResponseDTO toResponseDTO(Group group) {
+        return new GroupResponseDTO(
+                group.getId(),
+                group.getName(),
+                group.getDescription(),
+                group.getCreatedBy().getId(),
+                group.getCreatedBy().getFullName(),
+                group.getCreatedAt()
+
+        );
+
+    }
 
 }
